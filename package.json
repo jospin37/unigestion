@@ -1,0 +1,44 @@
+{
+  "name": "IFIM Social Link",
+  "private": true,
+  "version": "0.1.0",
+  "productName": "IFIM Social Link",
+  "main": "src/main_clean.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "dist": "tsc && vite build && electron-builder"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.3"
+  },
+  "build": {
+    "appId": "com.ifim.sociallink",
+    "productName": "IFIM Social Link",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main_clean.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/logo.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "src/assets/logo.png"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
